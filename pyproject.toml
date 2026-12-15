@@ -1,0 +1,39 @@
+[project]
+name = "deskgraph"
+version = "0.1.0"
+description = "DeskGraph: LangGraph customer support agent on Amazon Bedrock AgentCore (local code and tests)"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.35",
+    "botocore[crt]>=1.43.118",
+    "bedrock-agentcore>=1.22,<2",
+    "langchain~=1.4.0",
+    "langchain-aws~=1.7.5",
+    "langgraph~=1.2.11",
+    "langgraph-checkpoint-aws>=1.2,<2",
+    "aws-cdk-lib>=2.100,<3",
+    "constructs>=10.0,<11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "moto[dynamodb]>=5.0",
+    "ruff>=0.5",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["lambdas/orders", "app/agent", "scripts"]
+extend-exclude = ["agentcore/cdk", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["lambdas/orders", "app/agent", "scripts"]
+testpaths = ["tests"]

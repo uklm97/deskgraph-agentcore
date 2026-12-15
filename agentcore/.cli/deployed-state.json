@@ -1,0 +1,10 @@
+{
+  "targets": {
+    "default": {
+      "resources": {
+        "credentials": {}
+      },
+      "stackArn": "arn:aws:cloudformation:us-east-1:492562025101:stack/AgentCore-deskgraph-default/c24f04c0-f8ba-11f1-9a8a-0afff415b83b"
+    }
+  }
+}

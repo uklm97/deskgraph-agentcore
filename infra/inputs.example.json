@@ -1,0 +1,7 @@
+{
+  "region": "us-east-1",
+  "user_pool_id": "us-east-1_...",
+  "client_id": "...",
+  "alert_email": "...",
+  "runtime_arn": "arn:aws:bedrock-agentcore:us-east-1:ACCOUNT_ID:runtime/deskgraph_deskgraph-..."
+}
